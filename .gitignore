@@ -1,7 +1,46 @@
-*
-!*/
-!*.h
-!*.cpp
-!.gitignore
-!README.md
-!CMakeLists.txt
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# VS Code (optional)
+# .vscode/
+
+# Build directories
+build/
+cmake-build-*/
+out/
+Debug/
+Release/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.out
+
+# IDE
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+*~
+
