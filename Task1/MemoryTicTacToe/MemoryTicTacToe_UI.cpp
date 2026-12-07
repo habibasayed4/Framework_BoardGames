@@ -1,5 +1,4 @@
 #include"MemoryTicTacToe_UI.h"
-#include "MemoryTicTacToe_AI.h"
 #include <iostream>
 #include <limits>
 using namespace std;
@@ -26,8 +25,7 @@ array<shared_ptr<bgf::Player<char>>, 2> MemoryTicTacToeUI::setup_players() {
 
         if (type == bgf::PlayerType::RANDOM)
             players[i] = make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
-        else if (type == bgf::PlayerType::AI)
-            players[i] = make_shared<MemoryTicTacToeAI>(name, symbols[i]);
+
         else
             players[i] = make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
     }

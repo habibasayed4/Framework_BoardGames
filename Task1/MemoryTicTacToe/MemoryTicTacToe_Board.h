@@ -5,7 +5,6 @@
 class MemoryTicTacToe : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
-    static constexpr char HIDDEN = '*';
 
     bool has_three_in_line(char sym) const;
     static char normalize_symbol(char c);
