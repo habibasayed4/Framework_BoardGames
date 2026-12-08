@@ -1,13 +1,13 @@
-#include "MemoryTicTacToe_Board.h"
+#include "MemoryTicTacToeBoard.h"
 #include <cctype>
 #include <memory>
 #include <vector>
 
-MemoryTicTacToe::MemoryTicTacToe()
+MemoryTicTacToeBoard::MemoryTicTacToeBoard()
     : bgf::Board<char>(3, 3, BLANK) {
 }
 
-bool MemoryTicTacToe::has_three_in_line(char sym) const {
+bool MemoryTicTacToeBoard::has_three_in_line(char sym) const {
     for (int i = 0; i < 3; ++i) {
         if (board[i][0] == sym &&
             board[i][1] == sym &&
@@ -37,13 +37,13 @@ bool MemoryTicTacToe::has_three_in_line(char sym) const {
     return false;
 }
 
-char MemoryTicTacToe::normalize_symbol(char c) {
+char MemoryTicTacToeBoard::normalize_symbol(char c) {
     return static_cast<char>(
         std::toupper(static_cast<unsigned char>(c))
     );
 }
 
-bool MemoryTicTacToe::update_board(const bgf::Move<char>& move) {
+bool MemoryTicTacToeBoard::update_board(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
     char sym = normalize_symbol(move.get_symbol());
@@ -67,14 +67,14 @@ bool MemoryTicTacToe::update_board(const bgf::Move<char>& move) {
 }
 
 std::vector<std::vector<char>>
-MemoryTicTacToe::get_display_matrix() const {
+MemoryTicTacToeBoard::get_display_matrix() const {
 
     return std::vector<std::vector<char>>(
         rows, std::vector<char>(columns, BLANK)
     );
 }
 
-bool MemoryTicTacToe::is_win(
+bool MemoryTicTacToeBoard::is_win(
     const bgf::Player<char>& player
 ) const {
     return has_three_in_line(
@@ -82,7 +82,7 @@ bool MemoryTicTacToe::is_win(
     );
 }
 
-bool MemoryTicTacToe::is_lose(
+bool MemoryTicTacToeBoard::is_lose(
     const bgf::Player<char>& player
 ) const {
 
@@ -93,7 +93,7 @@ bool MemoryTicTacToe::is_lose(
     return has_three_in_line(opp);
 }
 
-bool MemoryTicTacToe::is_draw(
+bool MemoryTicTacToeBoard::is_draw(
     const bgf::Player<char>& player
 ) const {
 
@@ -102,7 +102,7 @@ bool MemoryTicTacToe::is_draw(
            n_moves >= 9;
 }
 
-bool MemoryTicTacToe::undo_move(
+bool MemoryTicTacToeBoard::undo_move(
     const bgf::Move<char>& move
 ) {
     int x = move.get_x();
@@ -121,11 +121,11 @@ bool MemoryTicTacToe::undo_move(
     return true;
 }
 std::unique_ptr<bgf::Board<char>>
-MemoryTicTacToe::clone() const {
-    return std::make_unique<MemoryTicTacToe>(*this);
+MemoryTicTacToeBoard::clone() const {
+    return std::make_unique<MemoryTicTacToeBoard>(*this);
 }
 std::vector<bgf::Move<char>>
-MemoryTicTacToe::get_valid_moves(char symbol) const {
+MemoryTicTacToeBoard::get_valid_moves(char symbol) const {
 
     std::vector<bgf::Move<char>> moves;
 

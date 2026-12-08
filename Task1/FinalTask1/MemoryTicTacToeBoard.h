@@ -2,7 +2,7 @@
 #pragma once
 #include "BoardGame_Framework.h"
 
-class MemoryTicTacToe : public bgf::Board<char> {
+class MemoryTicTacToeBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
@@ -10,7 +10,7 @@ private:
     static char normalize_symbol(char c);
 
 public:
-    MemoryTicTacToe();
+    MemoryTicTacToeBoard();
 
     bool update_board(const bgf::Move<char>& move) override;
 
