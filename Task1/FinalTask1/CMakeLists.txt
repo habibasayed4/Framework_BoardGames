@@ -17,4 +17,8 @@ add_executable(FinalTask1
         MemoryTicTacToeUI.h
 
         BoardGame_Framework.h
+        Menu.cpp
+        Menu.h
+        Runner.cpp
+        Runner.h
 )
