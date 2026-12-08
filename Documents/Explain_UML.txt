@@ -1,0 +1,13 @@
+How the Framework Was Extended to Build XO
+
+1. Framework overview. The framework bgf separates a game into independent parts: Board<T> (rules and state), Player<T> (who plays), UI<T> (input/output), and GameEngine<T> (turn-taking and win/draw checking). Move<T> carries a move's coordinates and symbol. Everything is a template on T, the cell type. This lets any game reuse the same engine without changing it.
+
+2. Extending the Board. XOBoard inherits from Board<char> and fixes the size to 3×3 with ' ' as the blank cell. It implements the pure virtual methods the framework requires: update_board() (rejects out-of-bounds or occupied cells), is_win() (checks 3 rows, 3 columns, 2 diagonals), and is_draw() (9 moves with no winner). It also overrides the optional methods undo_move(), clone(), and get_valid_moves(), which the framework leaves with default bodies. These three are what make the Random and Minimax players work. is_lose() is not overridden because XO has no losing-by-rule case.
+
+3. Players. Human players use the base Player<char> directly, and their move comes from the UI. The Random computer uses the framework's RandomPlayer<char> as is, since it only needs get_valid_moves(). For the smart version, XOMinimaxPlayer inherits from Player<char> and overrides choose_move(). It clones the board, tries every valid move, and uses minimax with update_board()/undo_move() to pick the best one. Scores are 10 - depth for a win and depth - 10 for a loss, so it prefers faster wins and slower losses.
+
+4. User interface. XOConsoleUI inherits from ConsoleUI<char>, which already provides board drawing and the name/type prompts. XO only adds what is game-specific: setup_players() (creates Human, Random, or Minimax players) and get_human_move() (reads x, y in the range 0 to 2 and validates them).
+
+5. Game flow. GameEngine is used without changes. It calls update_board(), then is_win(), is_lose(), is_draw() after each move, and switches turns. The XO-specific code never controls the game loop.
+
+6. Design principles used. Inheritance and polymorphism (the engine works through base-class pointers), the open/closed principle (new game = new subclasses, no change to the framework), and separation between rules, players, and UI.
