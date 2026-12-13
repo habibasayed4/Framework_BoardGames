@@ -1,6 +1,5 @@
 #pragma once
 #include "BoardGame_Framework.h"
-using namespace std;
 class Misereboard : public bgf::Board<char>
 {
 private:
