@@ -1,6 +1,8 @@
 #pragma once 
 #include "BoardGame_Framework.h"
-
+#include <optional>
+#include <array>
+#include <memory>
 using namespace std;
 class MemoryTicTacToeUI : public bgf::ConsoleUI<char> {
 public:
