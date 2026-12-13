@@ -39,7 +39,6 @@ std::optional<bgf::Move<char>> DiamondUI::get_human_move(const bgf::Player<char>
 
 void DiamondUI::display_board_matrix(const std::vector<std::vector<char>> &matrix) const
 {
-
     for (int row = 0; row <= 8; row++)
     {
         for (int col = -4; col <= 4; col++)
@@ -53,17 +52,17 @@ void DiamondUI::display_board_matrix(const std::vector<std::vector<char>> &matri
             }
 
             int i = sum / 2;
-            int j = (row - col) / 2;
+            int j = 4 - (row - col) / 2;
 
             if (i >= 0 && i < 5 && j >= 0 && j < 5)
             {
                 char symbol = matrix[i][j];
 
-                std::cout << "[" << i << j << "]";
+                std::cout << "[" << symbol << "]";
             }
             else
             {
-                std::cout << "     ";
+                std::cout << "   ";
             }
         }
 
