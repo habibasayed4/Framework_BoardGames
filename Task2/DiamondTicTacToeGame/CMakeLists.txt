@@ -3,10 +3,10 @@ project(Task2)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(MisereTicTacToeGame
+add_executable(DiamondTicTacToeGame
         main.cpp
-        MisereTicTacToeBoard.cpp
-        MisereTicTacToeBoard.h
-        MisereTicTacToeUI.cpp
-        MisereTicTacToeUI.h
+        DiamondTicTacToeBoard.cpp
+        DiamondTicTacToeBoard.h
+        DiamondTicTacToeUI.cpp
+        DiamondTicTacToeUI.h
 )
