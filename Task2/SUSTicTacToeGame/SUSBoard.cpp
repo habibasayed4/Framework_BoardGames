@@ -112,30 +112,6 @@ bool SUSBoard::is_draw(const bgf::Player<char>& player) const {
     return scores[me] == scores[1 - me];
 }
 
-bool SUSBoard::undo_move(const bgf::Move<char>& move) {
-    int x = move.get_x();
-    int y = move.get_y();
-
-    if (!in_bounds(x, y) || board[x][y] == BLANK) {
-        return false;
-    }
-
-    int me = player_index(board[x][y]);
-    scores[me] -= count_sus_through(x, y);
-
-    board[x][y] = BLANK;
-
-    if (n_moves > 0) {
-        --n_moves;
-    }
-
-    return true;
-}
-
-std::unique_ptr<bgf::Board<char>> SUSBoard::clone() const {
-    return std::make_unique<SUSBoard>(*this);
-}
-
 std::vector<bgf::Move<char>> SUSBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
 
