@@ -1,7 +1,7 @@
 #include "MisereTicTacToeBoard.h"
 #include "MisereTicTacToeUI.h"
 #include "BoardGame_Framework.h"
-MisereUI *test = nullptr;
+
 int main()
 {
     auto board = std::make_shared<Misereboard>();

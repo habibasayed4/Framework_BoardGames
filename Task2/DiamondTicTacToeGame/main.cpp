@@ -1,7 +1,7 @@
 #include "DiamondTicTacToeBoard.h"
 #include "DiamondTicTacToeUI.h"
 #include "BoardGame_Framework.h"
-DiamondUI *test = nullptr;
+
 int main()
 {
     auto board = std::make_shared<Diamondboard>();
