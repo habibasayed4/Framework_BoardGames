@@ -2,8 +2,8 @@
 #include <iostream>
 #include <fstream>
 #include <algorithm>
-using namespace std;
 #include <cctype>
+
 void WordBoard:: load_dictionary(const std::string& filename) {
     std::ifstream file(filename);
     if (!file.is_open()) {
@@ -24,14 +24,14 @@ bool WordBoard:: is_valid_word(const std::string& word) const {
 }
 bool WordBoard:: check_lines() const {
     for (int i=0;i<3;i++) {
-        string row = {board[i][0],board[i][1],board[i][2]};
-        string col = {board[0][i],board[1][i],board[2][i]};
+        std::string row = {board[i][0],board[i][1],board[i][2]};
+       std:: string col = {board[0][i],board[1][i],board[2][i]};
         if (is_valid_word(row) or is_valid_word(col)) {
             return true;
         }
     }
-        string d1 = {board[0][0],board[1][1],board[2][2]};
-        string d2 = {board[0][2],board[1][1],board[2][0]};
+        std::string d1 = {board[0][0],board[1][1],board[2][2]};
+        std:: string d2 = {board[0][2],board[1][1],board[2][0]};
         if (is_valid_word(d1) or is_valid_word(d2)) {
             return true;
         }
