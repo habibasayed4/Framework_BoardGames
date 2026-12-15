@@ -1,0 +1,27 @@
+#pragma once
+#include "BoardGame_Framework.h"
+#include <array>
+#include <memory>
+#include <optional>
+#include <string>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+
+class WordBoard : public bgf::Board<char> {
+private:
+    inline static std::unordered_set<std::string> dictionary;
+    inline static bool dictionary_loaded;
+    bool wordFormedOnLastMove = false;
+    static void load_dictionary(const std::string& filename);
+    bool is_valid_word(const std::string& word) const;
+    bool check_lines() const;
+
+public:
+    WordBoard();
+    bool update_board(const bgf::Move<char>& move) override;
+    bool is_win(const bgf::Player<char>& player) const override;
+    bool is_draw(const bgf::Player<char>& player) const override;
+    std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+    std::unique_ptr<bgf::Board<char>> clone() const override;
+};
