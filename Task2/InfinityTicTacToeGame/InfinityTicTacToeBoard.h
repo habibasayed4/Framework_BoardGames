@@ -6,7 +6,7 @@ private:
     static constexpr char BLANK = ' ';
     bool has_three_in_line(char sym) const;
     static char normalize_symbol(char c);
-    vector<pair<int,int>> movehistory; //the logic of the game here ya ibrahim
+    std::vector<std::pair<int,int>> movehistory; //the logic of the game here
 
 public:
     Infinityboard();
