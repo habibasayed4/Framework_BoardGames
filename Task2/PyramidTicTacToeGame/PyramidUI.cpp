@@ -1,13 +1,41 @@
 #include "PyramidUI.h"
+#include <iomanip>
 #include <iostream>
 
 PyramidUI::PyramidUI(int cell_width)
     : bgf::ConsoleUI<char>(cell_width) {
 }
 
+void PyramidUI::display_board_matrix(const std::vector<std::vector<char>>& matrix) const {
+    if (matrix.empty() || matrix[0].empty()) return;
+
+    int rows = static_cast<int>(matrix.size());
+    int cols = static_cast<int>(matrix[0].size());
+
+    std::cout << "\n    ";
+    for (int j = 0; j < cols; ++j) {
+        std::cout << std::setw(cell_width + 2) << j;
+    }
+    std::cout << "\n";
+
+    for (int i = 0; i < rows; ++i) {
+        std::cout << std::setw(2) << i << "  ";
+        for (int j = 0; j < cols; ++j) {
+            if (matrix[i][j] == '#') {
+                std::cout << std::string(cell_width + 2, ' ');
+            }
+            else {
+                std::cout << "[" << std::setw(cell_width) << matrix[i][j] << "]";
+            }
+        }
+        std::cout << "\n";
+    }
+    std::cout << std::endl;
+}
+
 std::array<std::shared_ptr<bgf::Player<char>>, 2> PyramidUI::setup_players() {
     std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
-    display_message("Welcome to Pyramid Tic-Tac-Toe! ('#' cells are outside the pyramid)");
+    display_message("Welcome to Pyramid Tic-Tac-Toe!");
 
     for (int i = 0; i < 2; ++i) {
         char symbol = (i == 0) ? 'X' : 'O';
